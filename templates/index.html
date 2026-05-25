@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Journal</title>
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/style.css") }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>AI Trading Journal & Analysis</h1>
+        <nav>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#new-trade">New Trade</a></li>
+                <li><a href="#journal">Journal</a></li>
+                <li><a href="#analysis">Analysis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+                <div id="stats-summary">
+                    <!-- Stats will be rendered here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="new-trade">
+            <h2>New Trade Entry</h2>
+            <form>
+                <label for="pair">Trading Pair:</label>
+                <input type="text" id="pair" name="pair" required>
+
+                <label for="direction">Direction:</label>
+                <select id="direction" name="direction">
+                    <option value="buy">Buy</option>
+                    <option value="sell">Sell</option>
+                </select>
+
+                <label for="entry_price">Entry Price:</label>
+                <input type="number" id="entry_price" name="entry_price" step="0.00001" required>
+
+                <label for="stop_loss">Stop Loss:</label>
+                <input type="number" id="stop_loss" name="stop_loss" step="0.00001" required>
+
+                <label for="take_profit">Take Profit:</label>
+                <input type="number" id="take_profit" name="take_profit" step="0.00001" required>
+
+                <label for="risk_percentage">Risk Percentage (max 1%):</label>
+                <input type="number" id="risk_percentage" name="risk_percentage" step="0.01" max="1" required>
+
+                <label for="screenshot">Screenshot:</label>
+                <input type="file" id="screenshot" name="screenshot" accept="image/*">
+
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes"></textarea>
+
+                <button type="submit">Save Trade</button>
+            </form>
+        </section>
+
+        <section id="journal">
+            <h2>Trade Journal</h2>
+            <p>Your automated and manual journal entries will appear here.</p>
+        </section>
+
+        <section id="analysis">
+            <h2>Trade Analysis</h2>
+            <p>Detailed reports on entry models, patterns, and setup quality.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Trading Journal</p>
+    </footer>
+
+    <script src="{{ url_for("static", filename="js/main.js") }}"></script>
+</body>
+</html>
